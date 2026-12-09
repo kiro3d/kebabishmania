@@ -12,7 +12,6 @@
 <style>
 :root{--red:#C8102E;--red2:#9E0B22;--gold:#F2B705;--ink:#1a1615;--cream:#FBF6EE;--line:#eee3d4}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);-webkit-tap-highlight-color:transparent}
 header{background:var(--red);color:#fff;padding:22px 18px 26px;text-align:center;position:relative;overflow:hidden}
 header:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 7px)}
@@ -30,14 +29,17 @@ main{max-width:720px;margin:0 auto;padding:6px 14px 30px}
 section{padding-top:18px}
 h2{font-family:'Archivo Black',sans-serif;font-size:23px;color:var(--red);margin:6px 4px 12px;display:flex;align-items:center;gap:10px}
 h2:after{content:"";flex:1;height:3px;background:var(--gold);border-radius:3px;opacity:.8}
-.item{background:#fff;border-radius:16px;padding:14px 15px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 2px 10px rgba(0,0,0,.04);border:1px solid var(--line)}
-.item .t{flex:1;min-width:0}
-.ph{flex:0 0 88px;width:88px;height:88px;object-fit:cover;border-radius:14px;background:#f1e7d8}
-.item{align-items:center}
-.item h3{font-size:16.5px;font-weight:800;line-height:1.25}
-.item p{font-size:13.5px;color:#5b524c;margin-top:4px;line-height:1.4}
-.item .n{display:inline-block;margin-top:7px;font-size:12px;font-weight:700;color:var(--red2);background:#fdecef;border-radius:8px;padding:3px 8px}
-.price{flex:0 0 auto;font-family:'Archivo Black',sans-serif;font-size:17px;background:var(--red);color:#fff;border-radius:10px;padding:6px 10px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+.item{background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(0,0,0,.05);border:1px solid var(--line)}
+.ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#f1e7d8}
+.item .t{flex:1;display:flex;flex-direction:column;padding:10px 11px 11px}
+.item h3{font-size:15px;font-weight:800;line-height:1.2}
+.item p{font-size:12.5px;color:#5b524c;margin-top:4px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.item .n{align-self:flex-start;margin-top:6px;font-size:11px;font-weight:700;color:var(--red2);background:#fdecef;border-radius:7px;padding:3px 7px;line-height:1.3}
+.price{align-self:flex-start;margin-top:auto;font-family:'Archivo Black',sans-serif;font-size:16px;background:var(--red);color:#fff;border-radius:9px;padding:5px 9px;white-space:nowrap}
+.item .t .price{margin-top:10px}
+.item .t>.sp{flex:1}
 .promo{margin:18px 0 4px;background:var(--ink);color:#fff;border-radius:18px;padding:18px;display:flex;gap:14px;align-items:center}
 .promo b{color:var(--gold);font-family:'Archivo Black',sans-serif;font-size:18px;display:block;margin-bottom:3px}
 .promo span{font-size:13.5px;opacity:.9;line-height:1.45}
@@ -114,15 +116,34 @@ function render(rows) {
   cats.forEach((items, c) => {
     const id = 'c-' + slug(c);
     nav += `<a href="#${id}">${esc(c)}</a>`;
-    html += `<section id="${id}"><h2>${esc(c)}</h2>` + items.map(r => `
-      <div class="item">${photo((r[iP] || '').trim(), iI >= 0 ? r[iI] : '')}<div class="t"><h3>${esc(r[iP])}</h3>${(r[iD] || '').trim() ? `<p>${esc(r[iD])}</p>` : ''}${iN >= 0 && (r[iN] || '').trim() ? `<span class="n">${esc(r[iN])}</span>` : ''}</div>
-      ${fmtPrice(r[iPr]) ? `<div class="price">${esc(fmtPrice(r[iPr]))}</div>` : ''}</div>`).join('') + '</section>';
+    html += `<section id="${id}"><h2>${esc(c)}</h2><div class="grid">` + items.map(r => `
+      <div class="item">${photo((r[iP] || '').trim(), iI >= 0 ? r[iI] : '')}<div class="t"><h3>${esc(r[iP])}</h3>${(r[iD] || '').trim() ? `<p>${esc(r[iD])}</p>` : ''}${iN >= 0 && (r[iN] || '').trim() ? `<span class="n">${esc(r[iN])}</span>` : ''}<span class="sp"></span>${fmtPrice(r[iPr]) ? `<div class="price">${esc(fmtPrice(r[iPr]))}</div>` : ''}</div></div>`).join('') + '</div></section>';
   });
   document.getElementById('menu').innerHTML = html;
   document.getElementById('nav').innerHTML = nav;
-  const links = [...document.querySelectorAll('nav a')];
-  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); const on = links.find(a => a.classList.contains('on')); on && on.scrollIntoView({ inline: 'center', block: 'nearest' }); } }), { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('section').forEach(s => obs.observe(s));
+  const navEl = document.getElementById('nav'), links = [...navEl.querySelectorAll('a')], secs = [...document.querySelectorAll('section')];
+  let current = '', lockUntil = 0, ticking = false;
+  const setActive = id => {
+    if (id === current) return; current = id;
+    links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+    const on = links.find(a => a.classList.contains('on'));
+    if (on) navEl.scrollTo({ left: on.offsetLeft - (navEl.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' });
+  };
+  const onScroll = () => {
+    ticking = false; if (Date.now() < lockUntil) return;
+    const y = navEl.getBoundingClientRect().bottom + 12;
+    let id = secs[0] && secs[0].id;
+    for (const s of secs) if (s.getBoundingClientRect().top <= y) id = s.id;
+    setActive(id);
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  links.forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const s = document.querySelector(a.getAttribute('href')); if (!s) return;
+    setActive(s.id); lockUntil = Date.now() + 900;
+    window.scrollTo({ top: s.getBoundingClientRect().top + window.scrollY - navEl.offsetHeight - 4, behavior: 'smooth' });
+  }));
+  onScroll();
 }
 
 async function load() {
