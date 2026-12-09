@@ -73,7 +73,7 @@ const IMG = {"Menú 1": "pita", "Menú 2": "durum", "Menú 3": "burger", "Menú 
 function photo(name, url) {
   let src = '';
   if (url && /^https?:/.test(url.trim())) src = url.trim();
-  else { const k = Object.keys(IMG).sort((a, b) => b.length - a.length).find(k => name === k || name.startsWith(k + ' ')); if (k) src = 'img/' + IMG[k] + '.jpg'; }
+  else { const k = Object.keys(IMG).sort((a, b) => b.length - a.length).find(k => name === k || name.startsWith(k + ' ')); if (k) src = 'img/' + IMG[k] + '.jpg?v=2'; }
   return src ? `<img class="ph" src="${esc(src)}" alt="" loading="lazy">` : '';
 }
 const SHEET_ID = '1KJQXrzC05wupCnwi7jHZT-c-DTvVFqhgPARFrRtboTk';
