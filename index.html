@@ -32,6 +32,8 @@ h2{font-family:'Archivo Black',sans-serif;font-size:23px;color:var(--red);margin
 h2:after{content:"";flex:1;height:3px;background:var(--gold);border-radius:3px;opacity:.8}
 .item{background:#fff;border-radius:16px;padding:14px 15px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 2px 10px rgba(0,0,0,.04);border:1px solid var(--line)}
 .item .t{flex:1;min-width:0}
+.ph{flex:0 0 auto;height:72px;border-radius:14px;background-color:#f1e7d8;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.item{align-items:center}
 .item h3{font-size:16.5px;font-weight:800;line-height:1.25}
 .item p{font-size:13.5px;color:#5b524c;margin-top:4px;line-height:1.4}
 .item .n{display:inline-block;margin-top:7px;font-size:12px;font-weight:700;color:var(--red2);background:#fdecef;border-radius:8px;padding:3px 8px}
@@ -65,6 +67,16 @@ footer a{color:var(--red);font-weight:700;text-decoration:none}
 <script>
 // ====== La carta se lee de esta hoja de Google. Para cambiar platos o precios, edita la hoja. ======
 const FALLBACK = "Categoría,Plato,Descripción,Precio,Nota,Visible\nOfertas,Menú 1,\"Kebab en pan normal, patatas y bebida\",\"6,50 €\",,SI\nOfertas,Menú 2,\"Durum, patatas y bebida\",\"6,50 €\",,SI\nOfertas,Menú 3,\"Hamburguesa, patatas y bebida\",\"6,00 €\",,SI\nOfertas,Menú 4,\"4 durum, 2 patatas y Coca-Cola 2 L\",\"21,00 €\",Para compartir,SI\nOfertas,Menú 5,\"3 durum, 2 patatas y Coca-Cola 2 L\",\"18,00 €\",Para compartir,SI\nOfertas,Menú 6 · Plato carne,\"Lechuga, tomate, cebolla, queso, patatas, salsas y bebida\",\"7,00 €\",,SI\nOfertas,Menú 7 · Kebab burrito,\"Lechuga, tomate, cebolla, patatas y bebida\",\"7,00 €\",,SI\nOfertas,Menú 8 · Arroz con carne,\"Lechuga, tomate, cebolla, arroz, carne y bebida\",\"7,00 €\",,SI\nOfertas,Menú 9 · Kebab gratinado,,\"9,00 €\",,SI\nOfertas,Menú 10 · Ensalada de atún,\"Aceitunas, lechuga, tomate, atún y repollo\",\"4,00 €\",,SI\nOfertas,Menú 11 · Ensalada mixta,\"Aceitunas, lechuga, tomate, cebolla, repollo, atún y queso\",\"4,00 €\",,SI\nOfertas,Menú 12 · Ensalada completa,\"Pollo o ternera, aceitunas, lechuga, tomate y cebolla\",\"5,00 €\",,SI\nKebabs,Kebab burrito,\"Lechuga, tomate y cebolla\",\"5,00 €\",Solo carne +1 €,SI\nKebabs,Kebab pan normal,\"Pollo, ternera, mixto o falafel · carne, lechuga, cebolla y tomate\",\"4,50 €\",\"Especial 5,00 € · Solo carne o grande +1 €\",SI\nKebabs,Kebab durum,\"Pollo, ternera, mixto o falafel · carne, lechuga, cebolla y tomate\",\"4,50 €\",\"Especial 5,50 € · Solo carne o grande +1 €\",SI\nPlatos con patatas y bebida,Taco francés,,\"7,50 €\",,SI\nPlatos con patatas y bebida,Nuggets de pollo,6 unidades,\"6,50 €\",,SI\nPlatos con patatas y bebida,Alitas de pollo,6 unidades,\"6,50 €\",,SI\nPlatos con patatas y bebida,Croquetas,,\"6,00 €\",,SI\nPlatos con patatas y bebida,Dedos de mozzarella,,\"6,50 €\",,SI\nPlatos con patatas y bebida,Plato falafel,,\"7,00 €\",,SI\nPlatos con patatas y bebida,Rollo de primavera,4 unidades,\"6,50 €\",,SI\nPatatas,Patatas fritas,,\"2,00 €\",,SI\nPatatas,Patatas bravas,,\"2,50 €\",,SI\nPatatas,Patatas con carne (pequeño),,\"4,00 €\",,SI\nPatatas,Patatas con carne (mediano),,\"5,00 €\",,SI\nPatatas,Patatas con carne (grande),,\"6,00 €\",,SI\n";
+const PHOTO = 'IMG_3493.jpeg', PW = 1179, PH = 880;
+const SPR = {"Menú 1": [188, 115, 64, 80], "Menú 2": [362, 125, 53, 80], "Menú 3": [512, 135, 56, 65], "Menú 4": [192, 282, 58, 93], "Menú 5": [362, 292, 56, 86], "Menú 6": [518, 368, 50, 52], "Menú 7": [192, 462, 53, 88], "Menú 8": [365, 503, 47, 49], "Menú 9": [505, 475, 55, 83], "Menú 10": [197, 685, 51, 75], "Menú 11": [362, 675, 50, 75], "Menú 12": [522, 668, 50, 72], "Kebab burrito": [612, 82, 126, 48], "Kebab pan normal": [607, 158, 131, 47], "Kebab durum": [607, 268, 131, 47], "Taco francés": [602, 365, 103, 50], "Patatas fritas": [787, 363, 86, 49], "Patatas bravas": [957, 357, 86, 48], "Nuggets de pollo": [612, 480, 71, 38], "Alitas de pollo": [777, 477, 76, 38], "Croquetas": [942, 467, 81, 41], "Dedos de mozzarella": [612, 580, 76, 38], "Plato falafel": [777, 572, 76, 40], "Rollo de primavera": [942, 572, 76, 40], "Patatas con carne": [787, 363, 86, 49]};
+function photo(name, url) {
+  if (url && /^https?:/.test(url.trim())) return `<div class="ph" style="width:72px;background-image:url('${esc(url.trim())}');background-size:cover;background-position:center"></div>`;
+  const k = Object.keys(SPR).sort((a, b) => b.length - a.length).find(k => name === k || name.startsWith(k + ' ') || name.startsWith(k + ' ('));
+  if (!k) return '';
+  const [x, y, w, h] = SPR[k], TH = 72, TW = Math.round(Math.min(108, Math.max(72, TH * w / h))), sc = Math.max(TW / w, TH / h);
+  const ox = x * sc - (TW - w * sc) / 2, oy = y * sc - (TH - h * sc) / 2;
+  return `<div class="ph" style="width:${TW}px;background-image:url('${PHOTO}');background-size:${PW * sc}px ${PH * sc}px;background-position:${-ox}px ${-oy}px"></div>`;
+}
 const SHEET_ID = '1KJQXrzC05wupCnwi7jHZT-c-DTvVFqhgPARFrRtboTk';
 
 function parseCSV(t) {
@@ -92,7 +104,7 @@ const slug = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').repla
 function render(rows) {
   const head = rows[0].map(h => slug(h));
   const col = k => head.findIndex(h => h.startsWith(k));
-  const iC = col('categ'), iP = col('plato'), iD = col('descrip'), iPr = col('precio'), iN = col('nota'), iV = col('visible');
+  const iC = col('categ'), iP = col('plato'), iD = col('descrip'), iPr = col('precio'), iN = col('nota'), iV = col('visible'), iI = col('imagen');
   const cats = new Map();
   rows.slice(1).forEach(r => {
     const vis = iV < 0 ? 'si' : (r[iV] || '').trim().toLowerCase();
@@ -106,7 +118,7 @@ function render(rows) {
     const id = 'c-' + slug(c);
     nav += `<a href="#${id}">${esc(c)}</a>`;
     html += `<section id="${id}"><h2>${esc(c)}</h2>` + items.map(r => `
-      <div class="item"><div class="t"><h3>${esc(r[iP])}</h3>${(r[iD] || '').trim() ? `<p>${esc(r[iD])}</p>` : ''}${iN >= 0 && (r[iN] || '').trim() ? `<span class="n">${esc(r[iN])}</span>` : ''}</div>
+      <div class="item">${photo((r[iP] || '').trim(), iI >= 0 ? r[iI] : '')}<div class="t"><h3>${esc(r[iP])}</h3>${(r[iD] || '').trim() ? `<p>${esc(r[iD])}</p>` : ''}${iN >= 0 && (r[iN] || '').trim() ? `<span class="n">${esc(r[iN])}</span>` : ''}</div>
       ${fmtPrice(r[iPr]) ? `<div class="price">${esc(fmtPrice(r[iPr]))}</div>` : ''}</div>`).join('') + '</section>';
   });
   document.getElementById('menu').innerHTML = html;
