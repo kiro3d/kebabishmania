@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carta · Kebabish Manía · Albacete</title>
+<meta name="description" content="Carta de Kebabish Manía, kebab y taco francés en Albacete.">
+<meta name="theme-color" content="#C8102E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8C%AF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#C8102E;--red2:#9E0B22;--gold:#F2B705;--ink:#1a1615;--cream:#FBF6EE;--line:#eee3d4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);-webkit-tap-highlight-color:transparent}
+header{background:var(--red);color:#fff;padding:22px 18px 26px;text-align:center;position:relative;overflow:hidden}
+header:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 7px)}
+.logo{position:relative;display:inline-block;background:#fff;border-radius:22px;padding:14px 22px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.wm{font-family:"Archivo Black",sans-serif;color:var(--red);font-size:clamp(26px,8vw,38px);line-height:1.05}.sub{font-family:"Archivo Black",sans-serif;color:var(--ink);font-size:13px;letter-spacing:3px;margin-top:4px}
+.tag{position:relative;margin-top:14px;font-weight:600;font-size:14px;opacity:.95}
+.actions{position:relative;display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:800;font-size:14px;padding:10px 14px;border-radius:999px;background:#fff;color:var(--red)}
+.btn.dark{background:var(--ink);color:var(--gold)}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);display:flex;gap:6px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;color:#fff;text-decoration:none;font-weight:800;font-size:13.5px;padding:8px 13px;border-radius:999px;background:#2c2523;white-space:nowrap}
+nav a.on{background:var(--gold);color:var(--ink)}
+main{max-width:720px;margin:0 auto;padding:6px 14px 30px}
+section{padding-top:18px}
+h2{font-family:'Archivo Black',sans-serif;font-size:23px;color:var(--red);margin:6px 4px 12px;display:flex;align-items:center;gap:10px}
+h2:after{content:"";flex:1;height:3px;background:var(--gold);border-radius:3px;opacity:.8}
+.item{background:#fff;border-radius:16px;padding:14px 15px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 2px 10px rgba(0,0,0,.04);border:1px solid var(--line)}
+.item .t{flex:1;min-width:0}
+.item h3{font-size:16.5px;font-weight:800;line-height:1.25}
+.item p{font-size:13.5px;color:#5b524c;margin-top:4px;line-height:1.4}
+.item .n{display:inline-block;margin-top:7px;font-size:12px;font-weight:700;color:var(--red2);background:#fdecef;border-radius:8px;padding:3px 8px}
+.price{flex:0 0 auto;font-family:'Archivo Black',sans-serif;font-size:17px;background:var(--red);color:#fff;border-radius:10px;padding:6px 10px;white-space:nowrap}
+.promo{margin:18px 0 4px;background:var(--ink);color:#fff;border-radius:18px;padding:18px;display:flex;gap:14px;align-items:center}
+.promo b{color:var(--gold);font-family:'Archivo Black',sans-serif;font-size:18px;display:block;margin-bottom:3px}
+.promo span{font-size:13.5px;opacity:.9;line-height:1.45}
+.promo .g{font-size:34px}
+footer{text-align:center;padding:26px 16px 40px;color:#8a817a;font-size:12.5px;line-height:1.7}
+footer a{color:var(--red);font-weight:700;text-decoration:none}
+.loading{text-align:center;padding:40px;color:#8a817a}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><div class="wm">Kebabish Manía</div><div class="sub">KEBAB &amp; TACO</div></div>
+  <div class="tag">Kebab, durum y taco francés · Albacete</div>
+  <div class="actions">
+    <a class="btn" href="https://g.page/r/CVweWrQVpx_gEBI/review" target="_blank" rel="noopener">★ Valóranos en Google</a>
+    <a class="btn dark" href="tel:+34746054787">📞 Pedir por teléfono</a>
+  </div>
+</header>
+<nav id="nav"></nav>
+<main id="menu"><div class="loading">Cargando la carta…</div></main>
+<footer>
+  <div class="promo" style="max-width:720px;margin:0 auto 18px;text-align:left"><div class="g">🎁</div><div><b>Tarjeta regalo</b><span>Pide tu tarjeta: por la compra de 9 kebabs, el 10º es de regalo.</span></div></div>
+  Kebabish Manía · Albacete<br>
+  Tel. <a href="tel:+34746054787">746 054 787</a> · <a href="tel:+34967742147">967 742 147</a><br>
+  <a href="https://g.page/r/CVweWrQVpx_gEBI/review" target="_blank" rel="noopener">¿Te ha gustado? Déjanos tu reseña ★★★★★</a>
+</footer>
+<script>
+// ====== La carta se lee de esta hoja de Google. Para cambiar platos o precios, edita la hoja. ======
+const FALLBACK = "Categoría,Plato,Descripción,Precio,Nota,Visible\nOfertas,Menú 1,\"Kebab en pan normal, patatas y bebida\",\"6,50 €\",,SI\nOfertas,Menú 2,\"Durum, patatas y bebida\",\"6,50 €\",,SI\nOfertas,Menú 3,\"Hamburguesa, patatas y bebida\",\"6,00 €\",,SI\nOfertas,Menú 4,\"4 durum, 2 patatas y Coca-Cola 2 L\",\"21,00 €\",Para compartir,SI\nOfertas,Menú 5,\"3 durum, 2 patatas y Coca-Cola 2 L\",\"18,00 €\",Para compartir,SI\nOfertas,Menú 6 · Plato carne,\"Lechuga, tomate, cebolla, queso, patatas, salsas y bebida\",\"7,00 €\",,SI\nOfertas,Menú 7 · Kebab burrito,\"Lechuga, tomate, cebolla, patatas y bebida\",\"7,00 €\",,SI\nOfertas,Menú 8 · Arroz con carne,\"Lechuga, tomate, cebolla, arroz, carne y bebida\",\"7,00 €\",,SI\nOfertas,Menú 9 · Kebab gratinado,,\"9,00 €\",,SI\nOfertas,Menú 10 · Ensalada de atún,\"Aceitunas, lechuga, tomate, atún y repollo\",\"4,00 €\",,SI\nOfertas,Menú 11 · Ensalada mixta,\"Aceitunas, lechuga, tomate, cebolla, repollo, atún y queso\",\"4,00 €\",,SI\nOfertas,Menú 12 · Ensalada completa,\"Pollo o ternera, aceitunas, lechuga, tomate y cebolla\",\"5,00 €\",,SI\nKebabs,Kebab burrito,\"Lechuga, tomate y cebolla\",\"5,00 €\",Solo carne +1 €,SI\nKebabs,Kebab pan normal,\"Pollo, ternera, mixto o falafel · carne, lechuga, cebolla y tomate\",\"4,50 €\",\"Especial 5,00 € · Solo carne o grande +1 €\",SI\nKebabs,Kebab durum,\"Pollo, ternera, mixto o falafel · carne, lechuga, cebolla y tomate\",\"4,50 €\",\"Especial 5,50 € · Solo carne o grande +1 €\",SI\nPlatos con patatas y bebida,Taco francés,,\"7,50 €\",,SI\nPlatos con patatas y bebida,Nuggets de pollo,6 unidades,\"6,50 €\",,SI\nPlatos con patatas y bebida,Alitas de pollo,6 unidades,\"6,50 €\",,SI\nPlatos con patatas y bebida,Croquetas,,\"6,00 €\",,SI\nPlatos con patatas y bebida,Dedos de mozzarella,,\"6,50 €\",,SI\nPlatos con patatas y bebida,Plato falafel,,\"7,00 €\",,SI\nPlatos con patatas y bebida,Rollo de primavera,4 unidades,\"6,50 €\",,SI\nPatatas,Patatas fritas,,\"2,00 €\",,SI\nPatatas,Patatas bravas,,\"2,50 €\",,SI\nPatatas,Patatas con carne (pequeño),,\"4,00 €\",,SI\nPatatas,Patatas con carne (mediano),,\"5,00 €\",,SI\nPatatas,Patatas con carne (grande),,\"6,00 €\",,SI\n";
+const SHEET_ID = '1KJQXrzC05wupCnwi7jHZT-c-DTvVFqhgPARFrRtboTk';
+
+function parseCSV(t) {
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && t[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += c;
+  }
+  if (f !== '' || row.length) { row.push(f); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim() !== ''));
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function fmtPrice(p) {
+  p = (p || '').trim(); if (!p) return '';
+  const n = p.replace('€', '').trim().replace(',', '.');
+  if (/^\d+(\.\d+)?$/.test(n)) return Number(n).toFixed(2).replace('.', ',') + ' €';
+  return p;
+}
+const slug = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-');
+
+function render(rows) {
+  const head = rows[0].map(h => slug(h));
+  const col = k => head.findIndex(h => h.startsWith(k));
+  const iC = col('categ'), iP = col('plato'), iD = col('descrip'), iPr = col('precio'), iN = col('nota'), iV = col('visible');
+  const cats = new Map();
+  rows.slice(1).forEach(r => {
+    const vis = iV < 0 ? 'si' : (r[iV] || '').trim().toLowerCase();
+    if (vis === 'no' || !(r[iP] || '').trim()) return;
+    const c = (r[iC] || 'Carta').trim();
+    if (!cats.has(c)) cats.set(c, []);
+    cats.get(c).push(r);
+  });
+  let html = '', nav = '';
+  cats.forEach((items, c) => {
+    const id = 'c-' + slug(c);
+    nav += `<a href="#${id}">${esc(c)}</a>`;
+    html += `<section id="${id}"><h2>${esc(c)}</h2>` + items.map(r => `
+      <div class="item"><div class="t"><h3>${esc(r[iP])}</h3>${(r[iD] || '').trim() ? `<p>${esc(r[iD])}</p>` : ''}${iN >= 0 && (r[iN] || '').trim() ? `<span class="n">${esc(r[iN])}</span>` : ''}</div>
+      ${fmtPrice(r[iPr]) ? `<div class="price">${esc(fmtPrice(r[iPr]))}</div>` : ''}</div>`).join('') + '</section>';
+  });
+  document.getElementById('menu').innerHTML = html;
+  document.getElementById('nav').innerHTML = nav;
+  const links = [...document.querySelectorAll('nav a')];
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); const on = links.find(a => a.classList.contains('on')); on && on.scrollIntoView({ inline: 'center', block: 'nearest' }); } }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('section').forEach(s => obs.observe(s));
+}
+
+async function load() {
+  const tries = [];
+  if (SHEET_ID) tries.push(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&t=${Date.now()}`);
+  for (const url of tries) {
+    try {
+      const r = await fetch(url, { cache: 'no-store' });
+      if (!r.ok) continue;
+      const t = await r.text();
+      if (t.trim().startsWith('<')) continue;
+      const rows = parseCSV(t);
+      if (rows.length > 1) { render(rows); return; }
+    } catch (e) { }
+  }
+  render(parseCSV(FALLBACK)); return;
+  document.getElementById('menu').innerHTML = '<div class="loading">No se ha podido cargar la carta. Llámanos al 746 054 787.</div>';
+}
+load();
+</script>
+</body>
+</html>
